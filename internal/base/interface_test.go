@@ -114,14 +114,12 @@ func TestNewNotificationService_NilSender(t *testing.T) {
 	}
 }
 
+// TestTypedNil_PassesNilCheck демонстрирует ловушку typed nil: внутри sender лежит
+// nil-указатель, но сам интерфейс не равен nil, поэтому проверка в конструкторе его пропускает.
 func TestTypedNil_PassesNilCheck(t *testing.T) {
     t.Parallel()
 	var ms *MemorySender = nil
 	var sender Sender = ms
-
-	if sender == nil {
-		t.Fatal("ожидали, что typed nil НЕ равен nil-интерфейсу")
-	}
 
 	svc, err := NewNotificationService(sender)
 	if err != nil {

@@ -1,0 +1,22 @@
+package base
+
+import "fmt"
+
+type ValidationError struct {
+    Field  string
+    Reason string
+}
+
+func (e *ValidationError) Error() string {
+    return "validation failed: field " + e.Field + ": " + e.Reason
+}
+
+var _ error = (*ValidationError)(nil)
+
+func ValidateEmail(email string) error {
+    if email == "" {
+        original := &ValidationError{Field: "email", Reason: "empty"}
+        return fmt.Errorf("validate email: %w", original)
+    }
+    return nil
+}

@@ -13,7 +13,10 @@ func main() {
         fmt.Printf("не удалось создать сервис: %v\n", err)
         return
     }
-    memoryNotificationService.Notify("Somebody", "Hello")
+    if err := memoryNotificationService.Notify("Somebody", "Hello"); err != nil {
+        fmt.Printf("не удалось отправить уведомление: %v\n", err)
+        return
+    }
     fmt.Println(memorySender.Messages)
 
     countSender := &base.CountSender{}
@@ -22,8 +25,14 @@ func main() {
         fmt.Printf("не удалось создать сервис: %v\n", err)
         return
     }
-    countNotificationService.Notify("Somebody", "Hello")
-    countNotificationService.Notify("Somebody", "Hello")
+    if err := countNotificationService.Notify("Somebody", "Hello"); err != nil {
+        fmt.Printf("не удалось отправить уведомление: %v\n", err)
+        return
+    }
+    if err := countNotificationService.Notify("Somebody", "Hello"); err != nil {
+        fmt.Printf("не удалось отправить уведомление: %v\n", err)
+        return
+    }
     fmt.Println(countSender.Calls)
 }
 

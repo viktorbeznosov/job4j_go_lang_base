@@ -12,7 +12,7 @@ type NotificationService struct {
 
 func NewNotificationService(sender Sender) (*NotificationService, error) {
     if sender == nil {
-        return nil, errors.New("The sender must not be nil")
+        return nil, errors.New("the sender must not be nil")
     }
 
     return &NotificationService{sender: sender}, nil
@@ -20,11 +20,11 @@ func NewNotificationService(sender Sender) (*NotificationService, error) {
 
 func (s *NotificationService) Notify(recipient, text string) error {
     if (recipient == "") {
-        return errors.New("Recipient must not be empty")
+        return errors.New("recipient must not be empty")
     }
 
     if (text == "") {
-        return errors.New("Text must not be empty")
+        return errors.New("text must not be empty")
     }
     return s.sender.Send(recipient, text)
 }
