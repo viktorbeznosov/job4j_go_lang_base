@@ -11,6 +11,14 @@ func (e *ValidationError) Error() string {
     return "validation failed: field " + e.Field + ": " + e.Reason
 }
 
+func ValidateName(name string) error {
+    if name != "" {
+        return nil
+    }
+
+    return &ValidationError{Field: "name"}
+}
+
 var _ error = (*ValidationError)(nil)
 
 func ValidateEmail(email string) error {

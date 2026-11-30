@@ -43,3 +43,27 @@ func TestValidateEmail_Valid(t *testing.T) {
         t.Fatalf("ожидали nil, получили %v", err)
     }
 }
+
+func TestValidateName_Success(t *testing.T) {
+    t.Parallel()
+	err := ValidateName("Alice")
+	if err != nil {
+		t.Fatalf("ожидали nil, получили %v", err)
+	}
+}
+
+func TestValidateName_Error(t *testing.T) {
+    t.Parallel()
+	err := ValidateName("")
+	if err == nil {
+		t.Fatal("ожидали ошибку для пустого имени")
+	}
+
+	var ve *ValidationError
+	if !errors.As(err, &ve) {
+		t.Fatalf("ожидали *ValidationError, получили %T", err)
+	}
+	if ve.Field != "name" {
+		t.Errorf("Field: ожидали %q, получили %q", "name", ve.Field)
+	}
+}
