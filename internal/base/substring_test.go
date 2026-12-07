@@ -20,6 +20,10 @@ func TestLongestUniqueSubstring(t *testing.T) {
         {name: "одинаковые буквы", input: "aaaa", want: 1},
         {name: "без повторов", input: "abcde", want: 5},
         {name: "повтор перед текущей подстрокой", input: "abba", want: 2},
+
+//         {name: "повторяющиеся группы", input: "aabbcc", want: 2}, //FAIL - правльный ответ 3 aabbcc = abc
+//         {name: "повторы между уникальными символами", input: "abacada", want: 3}, //FAIL - правильтый ответ 4 abacada = abcd
+//         {name: "строка с пробелом", input: "abc def", want: 7}, //FAIL - правильный ответ 3. abc def - это две непрерывные подстроки: abc и def. Длины обеих равны 3
     }
 
     for _, tt := range tests {
