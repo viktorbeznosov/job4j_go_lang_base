@@ -8,7 +8,7 @@ type ValidationError struct {
 }
 
 func (e *ValidationError) Error() string {
-    return "validation failed: field " + e.Field + ": " + e.Reason
+    return fmt.Sprintf("validation failed: field %s: %s", e.Field, e.Reason)
 }
 
 func ValidateName(name string) error {
