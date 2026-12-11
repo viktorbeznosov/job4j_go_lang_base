@@ -6,11 +6,9 @@ import (
 	"github.com/viktorbeznosov/job4j_go_lang_base/internal/base"
 )
 
+
 func main() {
-    storage := &base.Storage{Cache: base.NewMemoryCache()}
-    warehouse := base.Warehouse{ID: 100}
-    storage.Set(&warehouse)
-    fmt.Println(storage.Get(100))
+    fmt.Println(base.Unique([]int{0, 2, 2, 1, 3, 0}))
 }
 
 
